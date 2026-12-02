@@ -1,0 +1,101 @@
+[
+  {
+    "id": "1",
+    "name": "Kurfürstengarage",
+    "address": "Schießstätteweg 8, 92224 Amberg (Garage am Kurfürstenbad)",
+    "coordinate": [11.860578, 49.441434],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "08:00–19:00 Uhr: erste angefangene Stunde 1,50 €, jede weitere 1,00 €, höchstens 7,50 €. 19:00–08:00 Uhr: erste Stunde 1,00 €, jede weitere 0,50 €, höchstens 2,00 €. Maximal 7,50 € für 24 Stunden.",
+    "sourceUrl": "https://www.amberg.de/parken",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "2",
+    "name": "Theatergarage",
+    "address": "Einfahrt Mühlgasse, 92224 Amberg",
+    "coordinate": [11.854892, 49.446399],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "Erste Stunde 1,50 €, jede weitere Stunde 1,00 €. 7–25 Stunden 7,50 €, jeder weitere Tag 7,50 €. Nachttarif 23:00–07:00 Uhr: 0,50 € je Stunde.",
+    "sourceUrl": "https://www.amberg.de/parken",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "3",
+    "name": "Kräuterwiese",
+    "address": "Sulzbacher Straße 2, 92224 Amberg",
+    "coordinate": [11.852521, 49.449222],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "Gebührenpflichtig werktags 08:00–18:00 Uhr. 1 Stunde 0,70 €, bis 5 Stunden 1,40 €. Außenparkplätze: höchstens 5 Stunden. Hinterer Bereich/Parkdeck: 10 Stunden 3,00 €, Monat 20,00 €, Jahr 160,00 €. E-Kennzeichen: widersprüchliche Angaben zur Gebührenbefreiung; Beschilderung prüfen.",
+    "sourceUrl": "https://www.amberg.de/parken",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "4",
+    "name": "Am Ziegeltor",
+    "address": "Pfalzgrafenring 3, 92224 Amberg",
+    "coordinate": [11.856846, 49.448654],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "08:00–19:00 Uhr: erste angefangene Stunde 1,50 €, jede weitere 1,00 €, höchstens 7,50 €. 19:00–08:00 Uhr: erste Stunde 1,00 €, jede weitere 0,50 €, höchstens 2,00 €. Maximal 7,50 € für 24 Stunden. Separates Mehrfachticket laut Betreiber verfügbar.",
+    "sourceUrl": "https://www.amberg.de/parken",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "5",
+    "name": "Kurfürstenbad",
+    "address": "Schießstätteweg 8, 92224 Amberg (Anlagenadresse; Parkdeck/Außenparkplätze)",
+    "coordinate": [11.85869, 49.442145],
+    "openingHours": "Anlage Kurfürstenbad: täglich 00:00–24:00 Uhr; separate Öffnungszeiten des Parkdecks nicht veröffentlicht.",
+    "priceText": "Gemeinsamer Tarif Garage/Außenparkplätze Kurfürstenbad: 08:00–19:00 Uhr erste Stunde 1,50 €, jede weitere 1,00 €, höchstens 7,50 €. 19:00–08:00 Uhr erste Stunde 1,00 €, jede weitere 0,50 €, höchstens 2,00 €. Maximal 7,50 € für 24 Stunden.",
+    "sourceUrl": "https://www.acc-amberg.de/fileadmin/Dateiverzeichnis/Downloads_Amberg_Infos/Anfahrtsplan_ACC_Parken_2025.pdf",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "6",
+    "name": "Kino",
+    "address": "Innenhof Cineplex, Regensburger Straße / Kaiser-Ludwig-Ring, 92224 Amberg",
+    "coordinate": [11.864709, 49.444705],
+    "openingHours": "Unbekannt: keine belastbaren öffentlichen Parkplatz-Öffnungszeiten gefunden. Beschilderung vor Ort beachten.",
+    "priceText": "1 Stunde 0,70 €, bis 5 Stunden 1,40 €; Höchstparkdauer 5 Stunden. E-Kennzeichen: bis zu 3 Stunden gebührenfrei mit Parkscheibe. Gebührenpflichtige Uhrzeiten nicht verifiziert; Beschilderung beachten.",
+    "sourceUrl": "https://amberg.de/fileadmin/Mobilitaet/Parkpreise_Uebersicht.pdf",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "7",
+    "name": "ACC",
+    "address": "Öffentlicher Parkplatz am Schießstätteweg, 92224 Amberg (neben dem ACC)",
+    "coordinate": [11.860551, 49.441172],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "Mo–Sa 08:00–18:00 Uhr gebührenpflichtig; sonntags und sonstige Zeiten kostenfrei. 1 Stunde 0,70 €, bis 5 Stunden 1,40 €. Erste Parkharfe: höchstens 5 Stunden; zweite/dritte Parkharfe: 10 Stunden 3,00 €. Ab vierter Parkbucht kostenfrei. Abweichende Regeln an Ladeplätzen; Beschilderung beachten.",
+    "sourceUrl": "https://www.acc-amberg.de/fileadmin/Dateiverzeichnis/Downloads_Amberg_Infos/Anfahrtsplan_ACC_Parken_2025.pdf",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "8",
+    "name": "Altstadtgarage",
+    "address": "Einfahrt Kaiser-Ludwig-Ring, 92224 Amberg",
+    "coordinate": [11.860935, 49.447865],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "Erste Stunde 1,50 €, jede weitere Stunde 1,00 €. 7–25 Stunden 7,50 €, jeder weitere Tag 7,50 €. Nachttarif 23:00–07:00 Uhr: 0,50 € je Stunde.",
+    "sourceUrl": "https://www.amberg.de/parken",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  },
+  {
+    "id": "9",
+    "name": "Marienstraße",
+    "address": "Einfahrten Emailfabrikstraße und Regensburger Straße, 92224 Amberg",
+    "coordinate": [11.866554, 49.444838],
+    "openingHours": "Täglich 00:00–24:00 Uhr.",
+    "priceText": "1,50 € pro Stunde, höchstens 10,00 € am Tag.",
+    "sourceUrl": "https://www.amberg.de/parken",
+    "coordinateSourceUrl": "https://umap.openstreetmap.fr/de/datalayer/365157/13795b7e-493a-404a-8f2f-2061c08bb72b/",
+    "checkedAt": "2026-12-02T10:33:26Z"
+  }
+]
