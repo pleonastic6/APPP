@@ -9,3 +9,8 @@ coverage/
 *.keystore
 *.jks
 local.properties
+android/
+ios/
+.expo/
+*.apk
+*.aab

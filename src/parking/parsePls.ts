@@ -1,7 +1,9 @@
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import type { CarPark, DataIssue, NumericField, ParkingSnapshot } from './types.ts';
 
-const parser = new XMLParser({ parseTagValue: false, trimValues: true });
+// In v5 aktiviert htmlEntities auch die numerischen XML-Zeichenreferenzen.
+// DTD/ENTITY-Deklarationen bleiben vor dem Parser strikt verboten.
+const parser = new XMLParser({ parseTagValue: false, trimValues: true, htmlEntities: true });
 
 function readInteger(value: unknown, field: NumericField, issues: DataIssue[]): number | null {
   const pattern = field === 'trend' ? /^-?\d+$/ : /^\d+$/;

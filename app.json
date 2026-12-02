@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Parken Amberg",
+    "slug": "parken-amberg",
+    "scheme": "parken-amberg",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "de.artur.parkamberg",
+      "versionCode": 2,
+      "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW", "android.permission.VIBRATE"],
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "@maplibre/maplibre-react-native",
+      ["expo-location", {"locationWhenInUsePermission": "Standort für nahe Parkhäuser und Navigation verwenden."}],
+      ["expo-speech-recognition", {"microphonePermission": "Mikrofon nur für deine gestartete Parkhaus-Sprachsuche verwenden."}],
+      "expo-sqlite"
+    ]
+  }
+}

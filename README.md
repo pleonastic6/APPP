@@ -1,44 +1,63 @@
-# Reviewblock 1 – Parkdaten aus XML
+# Parken Amberg
 
-Dieses Repository enthält zunächst den eigenständig testbaren Datenkern der geplanten Park-App, noch keine startbare React-Native-App. Ein vorhandener separater Android-Techniktest für Karte, GPS und Sprache bleibt unverändert und ist nicht Teil dieses Reviewblocks.
+Android-App für die APPP-Projektarbeit (React Native / TypeScript, Expo SDK 58). Dieser Feature-Stand integriert den zuvor geprüften XML-Datenkern mit Karte, GPS, SQLite und Sprache. **Arbeitsstand für Arturs Gesamt-Review, noch keine automatisch freigegebene Abgabe.**
 
-## Zum Review in dieser Reihenfolge
+## Funktionen
 
-1. `src/parking/types.ts`: Was ist ein Parkhaus, was bedeutet unbekannt, welche Probleme werden gemeldet?
-2. `src/parking/parsePls.ts`: Wie wird aus dem XML ein `ParkingSnapshot`?
-3. `test/parsePls.test.mjs`: Welche Beispiele und Fehlerfälle wurden tatsächlich geprüft?
+- Neun Parkhäuser auf einer nativen MapLibre-Karte und als Liste; Auswahl öffnet Details.
+- Echter HTTPS-XML-Abruf, explizite Fehleranzeige und Aktualisierung im Vordergrund alle 60 Sekunden; manuell jederzeit.
+- SQLite speichert Parkdaten-Snapshot, statische Tarife/Öffnungszeiten, Favoriten und Einstellungen. Keine vorgetäuschten Live-Daten aus Fixtures.
+- Zeitstempel in Europe/Berlin: bis fünf Minuten aktuell; ältere Werte desselben Tages nur als historischer Stand. Andere Tage, unklare DST-Zeiten und unplausible Zukunft werden nicht als gültige Verfügbarkeit verwendet.
+- Standortberechtigung auf Anforderung, eigene Position auf der Karte, nächstgelegenes Parkhaus nach Luftlinie.
+- Vordergrund-Näherungshinweis bei 180 m, Wiederfreigabe nach Verlassen von 300 m und mindestens zwei Minuten; Toast/Text plus optionale deutsche TTS. Keine Hintergrundortung.
+- Sprachsuche für freie/geöffnete Parkhäuser, Favoriten und nächstes Parkhaus; ergänzende Texteingabe bei fehlendem Mikrofon-/Erkennungsdienst.
+- Navigation über externen Google-Maps-Routenlink nach Bestätigung. Dabei werden Start und Ziel an Google übertragen. Kein Google-Maps-API-Key.
 
-## Entscheidungen
+## Lokal starten und prüfen
 
-- `null` bedeutet unbekannt; `0` ist ein gültiger Zahlenwert.
-- `Frei` ist eine eigene Quellenangabe. Keine Neuberechnung als Gesamt minus Aktuell.
-- Zahlen bleiben erhalten, wenn sie ganzzahlig/nichtnegativ, aber widersprüchlich sind: `issues` markiert zum Beispiel `occupied > capacity`. Die spätere UI muss solche Daten sichtbar kennzeichnen, nicht unbesehen als verlässliche Verfügbarkeit bewerben.
-- Fehlende Öffnungsinformation wird `closed: null`, nicht automatisch geöffnet.
-- IDs und Namen sind erforderlich; doppelte IDs, falsche Dokumentstruktur, defektes XML, DTDs und übergroße Eingaben werden verworfen. Bei einzelnen unbrauchbaren Zahlen bleibt der Datensatz mit `null` und Hinweis erhalten.
-- Der Quellzeitstempel bleibt vorerst Rohtext. Noch keine Zeitzonen-/Aktualitätsprüfung und KEINE Aussage, dass der Stand heute gültig ist. Das ist ein eigener folgender Baustein.
-- Trend und Status werden übernommen; die Bedeutung von Trend-Vorzeichen wird nicht erfunden.
-- XML-Verarbeitung durch `fast-xml-parser` (MIT), nicht durch Regex. Regex prüft nur kleine skalare Zahlenfelder und blockiert DTD-Deklarationen vor dem eigentlichen XML-Parser.
-
-## Ausführen
-
-Benötigt Node.js >= 22.18 für integrierte TypeScript-Typentfernung im Testlauf. React Native wird dadurch nicht auf Node festgelegt: der Datenkern importiert keine Node-APIs; nur die Tests verwenden sie.
+Node >=22.18, Java 21, Android SDK/NDK wie vom Expo-Prebuild angefordert. Native Module benötigen einen eigenen Android-Build; **Expo Go genügt nicht**.
 
 ```sh
 npm ci
 npm test
 npm run typecheck
+npx expo prebuild --platform android --no-install
+npm run android
 ```
 
-Dependencies und Versionen stehen im Lockfile. TypeScript 6.0.3 entspricht dem bisherigen Techniktest. `fast-xml-parser` ist auf 5.12.1 festgehalten. Installation meldete keine bekannten Vulnerabilities; dies ist keine umfassende Sicherheitsprüfung.
+Für einen eigenständig startbaren Review-Build mit eingebettetem JS unter Linux/macOS:
 
-## Datenprovenienz
+```sh
+export ANDROID_HOME="$HOME/Android/Sdk"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export NODE_ENV=production
+cd android
+./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --max-workers=3
+```
 
-`test/fixtures/pls-aufgabenblatt-2026-11-16.xml` stammt aus dem XML-Beispiel auf PDF-Seiten 4–6 von `Aufgabenstellung_AppP_WS2026-27.pdf`, Stand 17.11.2026. Nur PDF-Kopf-/Fußzeilen wurden entfernt. Die ausgeschriebenen Umlaute im PDF bleiben darin unverändert. Ein separater Test prüft echte Umlaute. Das Fixture ist ausdrücklich ein historisches Aufgabenbeispiel, kein Live-Abruf. Kino/ACC enthalten bereits im Original Überbelegung.
+Unter Windows die SDK-Pfade lokal setzen und `gradlew.bat` verwenden. Ergebnis: `android/app/build/outputs/apk/release/app-release.apk`. Das Expo-Standard-Signing des lokalen Review-Builds ist **keine Play-Store-Produktionssignatur**. Keine privaten Keystores oder Zugangsdaten committen.
 
-Noch NICHT enthalten: HTTP-Abruf, Datenbank, Öffnungszeiten/Preise, Cache-Frische, UI, Favoriten, Navigation oder Integration in den Android-Build. Pure-Node-Tests und TypeScript-Prüfung beweisen nicht die Android-Integration.
+Der Vorgänger-Spike bleibt außerhalb dieses Repositories unverändert. Generierte Native-Ordner, Abhängigkeiten, Build-Dateien und Kurs-PDFs gehören nicht ins Git. Das Lockfile gehört dagegen hinein.
 
-## Reviewfragen
+## Architektur und Review-Einstieg
 
-- Ist der Unterschied zwischen null und 0 im Modell klar?
-- Ist nachvollziehbar, warum der Parser Datenprobleme separat zurückgibt, statt Quellenwerte still zu verändern?
-- Ist die Grenze klar: fehlende Identität verwirft den Snapshot, fehlende Zahl markiert nur das Feld?
+- `App.tsx`: vier Ansichten (Karte, Parkhäuser, Suche, Mehr), Details und expliziter Navigationsaufruf.
+- `src/app/useParkingApp.ts`: native Lebenszyklen, Standort, TTS/STT, Einstellungen und Datenbindung.
+- `src/app/refresh.ts`: Abruf-/Cache-Koordination, keine rückläufige Überschreibung, parallele Abrufe zusammenfassen.
+- `src/parking/`: geprüfter XML-Parser und Datentypen.
+- `src/services/`: HTTPS, Tagesgültigkeit, Geo-/Näherungslogik, Sprachinterpretation.
+- `src/storage/repository.ts`: parametrisiertes SQLite-Repository; Metadaten-Seeding ist vom UI getrennt.
+- `src/data/parkingMetadata.json`: quellenbelegte Erstbefüllung der Datenbank. Die Oberfläche liest Preise und Zeiten aus der DB, nicht aus fest eingebauten UI-Konstanten.
+- `test/`: Parser-, Service-, Refresh-, Darstellungs- und echte SQLite-Tests; letzteres verwendet Node-SQLite (auf Node 22 noch ExperimentalWarning).
+- `docs/DATA-SOURCES.md`: Einzelbelege für Koordinaten, Preise, Öffnungszeiten und deren Grenzen.
+- `docs/DOMAIN.md`: Regeln zu Frische, Näherung und Sprachansagen.
+
+## Wichtige Grenzen
+
+Unbekannt bleibt unbekannt: `null` ist nicht `0`, widersprüchliche Zähler erhalten einen Datenhinweis. `Frei` wird nie aus anderen Zählern errechnet. Eine grüne aktuelle Anzeige garantiert keinen Stellplatz bei Ankunft.
+
+Amtliche Marker sind nicht als exakte Einfahrten bestätigt. Kino-Parkplatzzeiten und eigenständige Parkdeck-Zeiten am Kurfürstenbad sind nicht ausreichend belegt und stehen entsprechend in der App. Die fachliche Bezugsgröße der Trendcodes ist unklar; daher keine Behauptung „mehr freie Plätze“.
+
+Online-Karte ist nicht offline garantiert. Mikrofonerkennung und Routenführung hängen von Android-Diensten / externen Apps ab. Hörbare TTS und ein echtes Mikrofon müssen zusätzlich auf einem physischen Android-Gerät geprüft werden. Keine automatische Gleichsetzung von Unit-Tests, Emulatornachweis und Hardwaretest.
+
+Test-/Buildnachweise und offene Punkte werden vor dem PR in `docs/VERIFICATION.md` ergänzt. Eigene KI-Provenienz: `AI-PROVENANCE.md`; vollständige historische Promptdokumentation bleibt vor Abgabe zu vervollständigen. Es werden keine Vorlesungs-PDFs/Bücher veröffentlicht.
